@@ -1,35 +1,77 @@
-The application consists of the following PHP files, each representing a RESTful endpoint:
+The following PHP files implement the core CRUD functionality for the MongoDB-based API handling animal data like cats.
 
-`config.php`
-* Connects to MongoDB using the Composer-installed library.
+### **create.php**
 
-* Initializes the testdb database and selects the users collection.
+* Accepts a POST request with JSON body.
 
-`create.php`
-* Accepts JSON-formatted POST data with name and email fields.
+* Required fields: name, age, species, breed, sex, color.
 
-* Validates input and inserts a new user document.
+* Returns a success message and inserted ID.
 
-* Returns a success message with the generated document ID.
+Example request body:
 
-`read.php`
-* Retrieves all documents from the users collection.
+    {
+       "name": "Myko",
+       "age": 2,
+       "species": "Cat",
+       "breed": "Bombay",
+       "sex": "Female",
+       "color": "Black"
+    }
 
-* ObjectId and UTCDateTime values are converted to readable string formats.
+### **read.php**
 
-* Returns a JSON array of all user documents.
+* Accepts a GET request.
 
-`update.php`
-* Accepts PUT request data in JSON format including id, name, and email.
+* Fetches all documents from the collection.
 
-* Updates the corresponding MongoDB document by ID.
+* Returns an array of objects.
 
-* Returns a success message if the update is successful.
+Sample output:
 
-`delete.php`
-* Accepts DELETE request data in JSON format with a valid id.
+    [
+      {
+         "_id": "665a2c2e9b62b3531765fd11",
+         "name": "Myko",
+         "age": 2,
+         "species": "Cat",
+         "breed": "Bombay",
+         "sex": "Female",
+         "color": "Black",
+      }
+    ]
 
-* Deletes the user document with the matching ObjectId.
+### **update.php**
 
-* Returns a confirmation message.
+* Accepts a PUT request with JSON body.
+
+* Updates an existing document by _id.
+
+* All fields must be provided (including id).
+
+Example request body:
+
+    {
+       "id": "665a2c2e9b62b3531765fd11",
+       "name": "Kath",
+       "age": 3,
+       "species": "Cat",
+       "breed": "Bombay",
+       "sex": "Female",
+       "color": "Gray"
+    }
+
+### **delete.php**
+
+* Accepts a DELETE request with JSON body.
+
+* Deletes a document by _id.
+
+* Requires id field in the body.
+
+Example request body:
+
+    {
+       "id": "665a2c2e9b62b3531765fd11"
+    }
 
