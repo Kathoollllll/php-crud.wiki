@@ -43,10 +43,6 @@ Installation involved:
 * Copying php_mongodb.dll to C:\php\ext\.
 * Editing C:\php\php.ini to include: extension=mongodb
 
-To verify the extension:
-* Command Prompt was restarted.
-* php -m | findstr mongodb was run to confirm the extension was active.
-
 ***
 
 ### **MongoDB PHP Library via Composer**
