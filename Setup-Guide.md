@@ -31,8 +31,8 @@ Verification of MongoDB was performed by running: mongosh.
 ### **MongoDB PHP Driver Installation**
 PHP version and architecture were identified with the following commands:
 
-* php -i | findstr "PHP Version"
-* php -i | findstr "Architecture"
+* `php -i | findstr "PHP Version"`
+* `php -i | findstr "Architecture"`
 
 The matching DLL file for the MongoDB PHP driver was downloaded from https://pecl.php.net/package/mongodb.
 
