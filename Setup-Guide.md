@@ -43,11 +43,3 @@ Installation involved:
 * Copying php_mongodb.dll to C:\php\ext\.
 * Editing C:\php\php.ini to include: extension=mongodb
 
-***
-
-### **MongoDB PHP Library via Composer**
-In the root of the project directory, the following command was run:
-
-`composer require mongodb/mongodb`
-
-This installed the official MongoDB library, completing the environment setup.
